@@ -30,6 +30,11 @@ export const es = {
     switchToSpanish: "Español",
     alerts: "Activar alertas",
     alertsOn: "Alertas activadas",
+    music: {
+      play: "Reproducir la canción de Boca",
+      pause: "Pausar la canción de Boca",
+      unavailable: "No se pudo reproducir la canción.",
+    },
   },
 
   footer: {

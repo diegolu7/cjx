@@ -1,0 +1,108 @@
+---
+import audioSource from "../assets/aprenderas-a-llorar.mp3?url";
+import { getDict } from "../i18n/index.ts";
+
+const { music } = getDict(Astro.currentLocale).nav;
+---
+
+<div data-music-player>
+  <button
+    type="button"
+    class="music-play"
+    aria-label={music.play}
+    data-music-toggle
+    data-play-label={music.play}
+    data-pause-label={music.pause}
+  >
+    <span aria-hidden="true"></span>
+  </button>
+  <audio src={audioSource} preload="auto" hidden></audio>
+  <span class="sr-only" role="status" data-music-status data-error={music.unavailable}></span>
+</div>
+
+<script>
+  for (const player of document.querySelectorAll<HTMLElement>("[data-music-player]")) {
+    const button = player.querySelector<HTMLButtonElement>("[data-music-toggle]");
+    const audio = player.querySelector("audio");
+    const status = player.querySelector<HTMLElement>("[data-music-status]");
+
+    if (!button || !audio || !status) continue;
+
+    const syncButton = () => {
+      const playing = !audio.paused && !audio.ended;
+      button.dataset.playing = String(playing);
+      button.setAttribute("aria-label", (playing ? button.dataset.pauseLabel : button.dataset.playLabel) ?? "");
+    };
+
+    for (const event of ["play", "pause", "ended", "error"]) {
+      audio.addEventListener(event, syncButton);
+    }
+
+    button.addEventListener("click", async () => {
+      status.textContent = "";
+      if (!audio.paused) {
+        audio.pause();
+        return;
+      }
+
+      try {
+        await audio.play();
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          status.textContent = status.dataset.error ?? "";
+        }
+        syncButton();
+      }
+    });
+  }
+</script>
+
+<style>
+  .music-play {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-accent);
+    cursor: pointer;
+    animation: heartbeat 2.3s ease-in-out infinite;
+  }
+
+  .music-play span {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-text-primary);
+  }
+
+  .music-play span::after {
+    margin-inline-start: 2px;
+    border-block: 6px solid transparent;
+    border-inline-start: 9px solid var(--color-accent);
+    content: "";
+  }
+
+  .music-play[data-playing="true"] {
+    animation: none;
+  }
+
+  .music-play[data-playing="true"] span::after {
+    box-sizing: border-box;
+    width: 10px;
+    height: 12px;
+    margin: 0;
+    border: 0;
+    border-inline: 3px solid var(--color-accent);
+  }
+
+  @keyframes heartbeat {
+    0%, 42%, 100% { transform: scale(1); }
+    10% { transform: scale(1.13); }
+    19% { transform: scale(1.02); }
+    28% { transform: scale(1.09); }
+  }
+</style>

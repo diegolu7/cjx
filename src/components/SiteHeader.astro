@@ -1,5 +1,6 @@
 ---
 import LangSwitcher from "./LangSwitcher.astro";
+import NavMusicPlayer from "./NavMusicPlayer.astro";
 import Icon from "./match/Icon.astro";
 import { getDict, type Locale } from "../i18n/index.ts";
 import { localeBase } from "../i18n/routes";
@@ -28,6 +29,8 @@ const notifyConfigured = Boolean(
       />
       <span class="brand-text">CUANDO JUEGA <em>EL XENEIZE</em></span>
     </a>
+
+    <NavMusicPlayer />
 
     <nav aria-label={dict.nav.main} class="hidden lg:flex items-center gap-[14px] xl:gap-[22px]">
       <a href={`${lbase}${base}`} class={`nav-link ${isHome ? "nav-link--active" : ""}`} aria-current={isHome ? "page" : undefined}>
@@ -73,6 +76,16 @@ const notifyConfigured = Boolean(
 </header>
 
 <style>
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  nav,
+  .site-menu {
+    justify-self: end;
+  }
+
   .brand {
     display: flex;
     align-items: center;
@@ -92,6 +105,7 @@ const notifyConfigured = Boolean(
   .brand-logo {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
   }
   .nav-install {
     display: block;
@@ -122,7 +136,11 @@ const notifyConfigured = Boolean(
     background: var(--color-text-primary);
   }
 
-  @media (max-width: 960px) {
+  @media (width < 64rem) {
+    .site-header__inner {
+      gap: 10px;
+    }
+
     .brand {
       font-size: 23px;
       line-height: 0.95;
@@ -134,6 +152,18 @@ const notifyConfigured = Boolean(
     .brand-logo {
       width: 33px;
       height: 33px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand {
+      gap: 5px;
+      font-size: 17px;
+    }
+
+    .brand-logo {
+      width: 25px;
+      height: 25px;
     }
   }
 </style>

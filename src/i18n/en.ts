@@ -29,6 +29,11 @@ export const en: DictShape<typeof es> = {
     switchToSpanish: "Español",
     alerts: "Turn on alerts",
     alertsOn: "Alerts on",
+    music: {
+      play: "Play Boca's song",
+      pause: "Pause Boca's song",
+      unavailable: "The song couldn't be played.",
+    },
   },
 
   footer: {
