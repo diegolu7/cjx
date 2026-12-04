@@ -1,8 +1,10 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import MatchListCard from "../match/MatchListCard.astro";
+import SeasonFarewell from "../match/SeasonFarewell.astro";
 import type { Match } from "../../types/match";
 import { fechaHoraCorta } from "../../lib/match";
+import { shouldShowSeasonFarewell } from "../../lib/season-farewell.ts";
 import { getDict, type Locale } from "../../i18n/index.ts";
 import data from "../../data/matches.json";
 
@@ -10,6 +12,7 @@ const locale = (Astro.currentLocale ?? "es") as Locale;
 const dict = getDict(locale);
 const matches = data.matches as Match[];
 const proximos = matches.filter((m) => m.status !== "finished");
+const showFarewell = shouldShowSeasonFarewell(data, new Date());
 const anteriores = matches
   .filter((m) => m.status === "finished")
   .slice()
@@ -26,7 +29,9 @@ const anteriores = matches
     </p>
   </section>
 
-  {proximos.length > 0 && (
+  {showFarewell && <SeasonFarewell />}
+
+  {!showFarewell && proximos.length > 0 && (
     <section class="mb-8">
       <h2
         class="mb-3 text-[13px] font-semibold uppercase tracking-[0.06em] text-text-secondary"

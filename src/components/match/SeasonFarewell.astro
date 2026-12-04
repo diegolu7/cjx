@@ -1,0 +1,170 @@
+---
+import { getDict } from "../../i18n/index.ts";
+
+const { farewell } = getDict(Astro.currentLocale).pages.matches;
+const confetti = Array.from({ length: 30 }, (_, index) => {
+  const duration = 7 + (index % 5) * 0.8;
+
+  return {
+    left: `${2 + (index * 37) % 96}%`,
+    size: `${4 + (index % 4)}px`,
+    drift: `${(index % 7 - 3) * 9}px`,
+    duration: `${duration}s`,
+    delay: `${-duration * (index / 30)}s`,
+  };
+});
+---
+
+<section class="farewell" aria-labelledby="farewell-title">
+  <div class="confetti" aria-hidden="true">
+    {confetti.map(({ left, size, drift, duration, delay }) => (
+      <span style={`--left: ${left}; --size: ${size}; --drift: ${drift}; --duration: ${duration}; --delay: ${delay}`} />
+    ))}
+  </div>
+
+  <div class="farewell-content">
+    <h2 id="farewell-title">{farewell.heading}</h2>
+    <p class="toast">{farewell.toast} <span aria-hidden="true">🍻</span></p>
+
+    <ul class="titles" role="list">
+      {farewell.titles.map((title) => (
+        <li><span aria-hidden="true">🏆</span> {title}</li>
+      ))}
+    </ul>
+
+    <p class="greeting">{farewell.greeting}</p>
+    <p class="chant" lang="es-AR">{farewell.chant} <span aria-hidden="true">💙💛💙</span></p>
+
+    <label class="confetti-toggle">
+      <input type="checkbox" checked />
+      {farewell.confetti}
+    </label>
+  </div>
+</section>
+
+<style>
+  .farewell {
+    position: relative;
+    margin-bottom: 2rem;
+    padding: clamp(1.25rem, 4vw, 2.75rem);
+    border-top: 4px solid var(--color-accent);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #09234e, var(--color-text-primary));
+    box-shadow: var(--shadow-featured);
+    color: #fff;
+  }
+
+  .confetti,
+  .confetti-toggle {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .confetti {
+      position: absolute;
+      inset: 0;
+      display: block;
+      overflow: hidden;
+      border-radius: inherit;
+      container-type: size;
+      pointer-events: none;
+    }
+
+    .confetti span {
+      position: absolute;
+      top: -12px;
+      left: var(--left);
+      width: var(--size);
+      height: calc(var(--size) * 1.6);
+      border-radius: 1px;
+      background: #2181ef;
+      opacity: 0.75;
+      animation: confetti-fall var(--duration) linear var(--delay) infinite;
+    }
+
+    .confetti span:nth-child(even) {
+      background: var(--color-accent);
+    }
+
+    .confetti-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+
+    .confetti-toggle input {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--color-accent);
+    }
+
+    .farewell:has(.confetti-toggle input:not(:checked)) .confetti {
+      display: none;
+    }
+  }
+
+  .farewell-content {
+    position: relative;
+  }
+
+  @keyframes confetti-fall {
+    from {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    to {
+      transform: translate3d(var(--drift), calc(100cqh + 24px), 0) rotate(540deg);
+    }
+  }
+
+  h2 {
+    max-width: 25ch;
+    color: var(--color-accent);
+    font-size: clamp(2.125rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .toast {
+    margin-top: 0.875rem;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.5;
+  }
+
+  .titles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.625rem;
+    margin-block: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .titles li {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem;
+    border: 1px solid #ffffff40;
+    border-radius: var(--radius-md);
+    background: #ffffff10;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .greeting {
+    line-height: 1.5;
+  }
+
+  .chant {
+    margin-top: 0.25rem;
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    line-height: 1.2;
+  }
+</style>

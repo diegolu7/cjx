@@ -434,6 +434,14 @@ export const es = {
       upcoming: "Próximos partidos",
       results: "Resultados",
       empty: "No hay partidos disponibles por el momento.",
+      farewell: {
+        heading: "¡Bostero, nos vemos el año que viene!",
+        toast: "Este fin de año nos sobran copas para brindar.",
+        titles: ["Campeón de Liga (Tabla Anual)", "Copa Sudamericana", "Copa Argentina"],
+        greeting: "¡Salud, feliz Navidad y próspero Año Nuevo!",
+        chant: "¡VAMOS BOOOOOCAAAA!",
+        confetti: "Confeti",
+      },
     },
 
     rivals: {

@@ -432,6 +432,14 @@ export const en: DictShape<typeof es> = {
       upcoming: "Upcoming matches",
       results: "Results",
       empty: "No matches available right now.",
+      farewell: {
+        heading: "Boca fans, see you next year!",
+        toast: "We've got plenty of cups to raise this New Year's Eve.",
+        titles: ["League Champions (Annual Standings)", "Copa Sudamericana", "Copa Argentina"],
+        greeting: "Cheers, Merry Christmas, and happy New Year!",
+        chant: "¡VAMOS BOOOOOCAAAA!",
+        confetti: "Confetti",
+      },
     },
 
     rivals: {
