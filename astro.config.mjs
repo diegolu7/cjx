@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
+import { copyFile } from 'node:fs/promises';
 
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -60,6 +61,13 @@ export default defineConfig({
         return item;
       },
     }),
+    {
+      name: 'sitemap-alias',
+      hooks: {
+        'astro:build:done': ({ dir }) =>
+          copyFile(new URL('sitemap-index.xml', dir), new URL('sitemap.xml', dir)),
+      },
+    },
   ],
 
   vite: {
